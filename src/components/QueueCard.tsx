@@ -49,8 +49,7 @@ export function QueueCard({ yourTicket }: { yourTicket: RepairTicket }) {
       )}
 
       </div>
-      <div className="ticket-cut mx-5" />
-      <div className="p-5 pt-4">
+      <div className="p-5">
       <UrgentBanner ticket={yourTicket} />
 
       {/* Estimated + people ahead */}

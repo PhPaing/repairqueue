@@ -46,21 +46,3 @@
   background: #D4D4D4;
   border-radius: 2px;
 }
-
-/* Ticket-style divider: dashed line with two notches that match the page background */
-.ticket-cut {
-  position: relative;
-  border-top: 2px dashed #A8EAE4;
-}
-.ticket-cut::before,
-.ticket-cut::after {
-  content: '';
-  position: absolute;
-  top: -11px;
-  width: 20px;
-  height: 20px;
-  border-radius: 9999px;
-  background: #F2F8F8;
-}
-.ticket-cut::before { left: -30px; }
-.ticket-cut::after { right: -30px; }
