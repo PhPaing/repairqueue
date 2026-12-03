@@ -23,7 +23,7 @@ export function RoomLogin() {
       <div className="mx-auto flex min-h-full max-w-sm flex-col justify-center px-5 py-8">
         <div className="mb-4 flex justify-end"><LanguageToggle /></div>
         <form onSubmit={submit} className="rounded-2xl border border-neutral-200 bg-white p-5 shadow-sm">
-          <div className="mx-auto mb-3 flex h-12 w-12 items-center justify-center rounded-xl bg-primary-400 text-white">
+          <div className="mx-auto mb-3 flex h-12 w-12 items-center justify-center rounded-xl bg-gradient-to-br from-primary-500 to-primary-700 text-white shadow-md">
             <DoorOpen size={24} />
           </div>
           <h1 className={`mb-4 text-center text-xl font-extrabold text-neutral-800 ${th}`}>{t('roomWelcome')}</h1>
@@ -50,7 +50,7 @@ export function RoomLogin() {
 
           {error && <p className={`mb-3 text-xs font-semibold text-red-600 ${th}`} role="alert">{error}</p>}
 
-          <button type="submit" className={`w-full rounded-2xl bg-neutral-800 py-3.5 text-sm font-bold text-white active:scale-[0.98] ${th}`}>
+          <button type="submit" className={`w-full rounded-2xl bg-primary-700 py-3.5 text-sm font-bold text-white hover:bg-primary-800 active:scale-[0.98] ${th}`}>
             {t('roomEnter')}
           </button>
         </form>

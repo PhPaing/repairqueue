@@ -5,16 +5,8 @@ export default {
     extend: {
       colors: {
         primary: {
-          50: '#FFF9E6',
-          100: '#FEF3C7',
-          200: '#FDE68A',
-          300: '#FCD34D',
-          400: '#FBBF24',
-          500: '#F59E0B',
-          600: '#D97706',
-          700: '#B45309',
-          800: '#92400E',
-          900: '#78350F',
+          50: '#EFFBFA', 100: '#D3F5F2', 200: '#A8EAE4', 300: '#6FD8D0', 400: '#2EC1B8',
+          500: '#12A39E', 600: '#0C8586', 700: '#0F6B6D', 800: '#12565A', 900: '#134549',
         },
         accent: {
           50: '#F0FDF4',
@@ -41,21 +33,16 @@ export default {
           900: '#1E3A8A',
         },
         neutral: {
-          50: '#FAFAFA',
-          100: '#F5F5F5',
-          200: '#E5E5E5',
-          300: '#D4D4D4',
-          400: '#A3A3A3',
-          500: '#737373',
-          600: '#525252',
-          700: '#404040',
-          800: '#262626',
-          900: '#171717',
+          50: '#F2F8F8', 100: '#E6EFEF', 200: '#D3E0E0', 300: '#B5C6C7', 400: '#8AA0A2',
+          500: '#63797B', 600: '#475B5D', 700: '#35474A', 800: '#1F2F31', 900: '#111C1E',
         },
       },
       fontFamily: {
-        sans: ['Inter', 'system-ui', '-apple-system', 'sans-serif'],
+        sans: ['Plus Jakarta Sans', 'Sarabun', 'system-ui', '-apple-system', 'sans-serif'],
         thai: ['Sarabun', 'Inter', 'system-ui', 'sans-serif'],
+      },
+      boxShadow: {
+        ticket: '0 14px 32px -14px rgba(15, 107, 109, 0.45)',
       },
       animation: {
         'slide-up': 'slideUp 0.3s ease-out',

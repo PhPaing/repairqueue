@@ -1,4 +1,4 @@
-import { Wrench, Shield } from 'lucide-react';
+import { Ticket, Shield } from 'lucide-react';
 import { useApp } from '@/context/AppContext';
 import LanguageToggle from './LanguageToggle';
 
@@ -15,11 +15,11 @@ export function Header({ view, onNavigate }: HeaderProps) {
       <div className="mx-auto max-w-2xl px-4 py-3">
         <div className="flex items-center justify-between gap-3">
           <div className="flex items-center gap-2.5">
-            <div className="flex h-9 w-9 items-center justify-center rounded-xl bg-primary-400 text-white shadow-sm">
-              <Wrench size={18} strokeWidth={2.5} />
+            <div className="flex h-9 w-9 items-center justify-center rounded-xl bg-gradient-to-br from-primary-500 to-primary-700 text-white shadow-md">
+              <Ticket size={18} strokeWidth={2.5} />
             </div>
             <div>
-              <h1 className={`text-base font-bold leading-tight text-neutral-800 ${lang === 'th' ? 'font-thai' : ''}`}>
+              <h1 className={`text-base font-extrabold leading-tight tracking-tight text-primary-800 ${lang === 'th' ? 'font-thai' : ''}`}>
                 {t('appTitle')}
               </h1>
               <p className={`text-[11px] leading-tight text-neutral-400 ${lang === 'th' ? 'font-thai' : ''}`}>

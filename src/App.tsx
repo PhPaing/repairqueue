@@ -1,7 +1,7 @@
 import { useEffect, useState } from 'react';
 import { AppProvider, useApp } from '@/context/AppContext';
 import { Header } from '@/components/Header';
-import { YellowBanner } from '@/components/YellowBanner';
+import { InfoBanner } from '@/components/InfoBanner';
 import { Footer } from '@/components/Footer';
 import { LineNotificationToast } from '@/components/LineNotification';
 import { ToastHost } from '@/components/ToastHost';
@@ -39,7 +39,7 @@ function AppContent() {
   return (
     <div className="flex min-h-screen flex-col bg-neutral-50">
       <Header view={view} onNavigate={navigate} />
-      <YellowBanner />
+      <InfoBanner />
 
       <main className="flex-1">
         {view === 'resident' ? (

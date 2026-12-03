@@ -34,7 +34,7 @@ export function ResidentView() {
       {/* Submit button */}
       <button
         onClick={() => setShowModal(true)}
-        className={`mb-4 flex w-full items-center justify-center gap-2 rounded-2xl bg-neutral-800 py-3.5 text-sm font-bold text-white shadow-sm transition-all hover:bg-neutral-700 active:scale-[0.98] ${lang === 'th' ? 'font-thai' : ''}`}
+        className={`mb-4 flex w-full items-center justify-center gap-2 rounded-2xl bg-gradient-to-r from-primary-600 to-primary-700 py-3.5 text-sm font-bold text-white shadow-ticket transition-all hover:brightness-110 active:scale-[0.98] ${lang === 'th' ? 'font-thai' : ''}`}
       >
         <Plus size={18} strokeWidth={2.5} />
         {t('submitRepair')}

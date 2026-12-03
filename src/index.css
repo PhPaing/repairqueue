@@ -1,4 +1,4 @@
-@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Sarabun:wght@400;500;600;700&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Sarabun:wght@400;500;600;700&display=swap');
 
 @tailwind base;
 @tailwind components;
@@ -6,7 +6,8 @@
 
 @layer base {
   body {
-    font-family: 'Inter', 'Sarabun', system-ui, -apple-system, sans-serif;
+    font-family: 'Plus Jakarta Sans', 'Sarabun', system-ui, -apple-system, sans-serif;
+    background-color: #F2F8F8;
     -webkit-font-smoothing: antialiased;
     -moz-osx-font-smoothing: grayscale;
   }
@@ -18,7 +19,7 @@
 
 @layer utilities {
   .font-thai {
-    font-family: 'Sarabun', 'Inter', system-ui, sans-serif;
+    font-family: 'Sarabun', 'Plus Jakarta Sans', system-ui, sans-serif;
   }
 
   .scrollbar-hide {
@@ -45,3 +46,21 @@
   background: #D4D4D4;
   border-radius: 2px;
 }
+
+/* Ticket-style divider: dashed line with two notches that match the page background */
+.ticket-cut {
+  position: relative;
+  border-top: 2px dashed #A8EAE4;
+}
+.ticket-cut::before,
+.ticket-cut::after {
+  content: '';
+  position: absolute;
+  top: -11px;
+  width: 20px;
+  height: 20px;
+  border-radius: 9999px;
+  background: #F2F8F8;
+}
+.ticket-cut::before { left: -30px; }
+.ticket-cut::after { right: -30px; }

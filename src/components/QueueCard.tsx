@@ -22,16 +22,17 @@ export function QueueCard({ yourTicket }: { yourTicket: RepairTicket }) {
   const queueSlice = active.slice(0, 5);
 
   return (
-    <div className="animate-slide-up rounded-2xl border border-neutral-200 bg-white p-5 shadow-sm">
+    <div className="animate-slide-up overflow-hidden rounded-3xl bg-white shadow-ticket ring-1 ring-primary-100">
+      <div className="bg-gradient-to-br from-primary-600 via-primary-700 to-primary-800 px-5 pb-6 pt-5 text-white">
       {/* Hero section */}
-      <div className="flex items-center gap-2 text-xs font-semibold uppercase tracking-wide text-primary-600">
+      <div className="flex items-center gap-2 text-xs font-semibold uppercase tracking-wide text-primary-100">
         <Wrench size={14} />
         {t('queuePosition')}
       </div>
 
       {/* Ticket id + per-date booking */}
-      <p className={`mt-2 text-xs font-semibold leading-snug text-neutral-600 ${th}`}>
-        {t('yourTicketLabel')}: <span className="font-extrabold text-neutral-800">{yourTicket.ticketId}</span>
+      <p className={`mt-2 text-xs font-semibold leading-snug text-primary-100 ${th}`}>
+        {t('yourTicketLabel')}: <span className="font-extrabold text-white">{yourTicket.ticketId}</span>
         {' | '}
         {t('bookingLabel')}: {bookingDate} - Q{yourTicket.displayQ}
         {position > 0 && ` (${t('positionLabel')} #${position})`}
@@ -39,14 +40,17 @@ export function QueueCard({ yourTicket }: { yourTicket: RepairTicket }) {
 
       {position > 0 ? (
         <div className="mt-3 flex items-baseline gap-2">
-          <span className="text-sm font-medium text-neutral-500">{t('youAreQ')}</span>
-          <span className="text-5xl font-extrabold leading-none text-primary-500">#{position}</span>
-          <span className={`text-sm font-medium text-neutral-400 ${th}`}>{t('inQueue')}</span>
+          <span className="text-sm font-medium text-primary-100">{t('youAreQ')}</span>
+          <span className="text-6xl font-extrabold leading-none text-white">#{position}</span>
+          <span className={`text-sm font-medium text-primary-100 ${th}`}>{t('inQueue')}</span>
         </div>
       ) : (
-        <p className={`mt-3 text-lg font-extrabold text-accent-600 ${th}`}>{t('statusWaitingConfirm')}</p>
+        <p className={`mt-3 text-lg font-extrabold text-accent-200 ${th}`}>{t('statusWaitingConfirm')}</p>
       )}
 
+      </div>
+      <div className="ticket-cut mx-5" />
+      <div className="p-5 pt-4">
       <UrgentBanner ticket={yourTicket} />
 
       {/* Estimated + people ahead */}
@@ -126,6 +130,7 @@ export function QueueCard({ yourTicket }: { yourTicket: RepairTicket }) {
             );
           })}
         </div>
+      </div>
       </div>
     </div>
   );
