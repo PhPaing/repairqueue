@@ -1,27 +1,48 @@
-import { useEffect } from 'react';
-import { MessageCircle } from 'lucide-react';
+import { useState } from 'react';
+import { MessageCircle, X } from 'lucide-react';
 import { useApp } from '@/context/AppContext';
 import { formatTimeAgo } from '@/lib/queue';
 
+const DISMISSED_KEY = 'repairqueue-dismissed-notifs';
+
+function loadDismissed(): string[] {
+  try {
+    const raw = localStorage.getItem(DISMISSED_KEY);
+    const parsed = raw ? JSON.parse(raw) : [];
+    return Array.isArray(parsed) ? parsed : [];
+  } catch {
+    return [];
+  }
+}
+
 export function LineNotificationToast() {
   const { notifications, myTickets, isAdmin, t, lang } = useApp();
+  // Dismissing only hides the banner. The notification stays in the admin history list.
+  const [dismissed, setDismissed] = useState<string[]>(loadDismissed);
   // While a confirm card is on screen, park the banner at the top so the buttons stay tappable.
   const confirmVisible = !isAdmin && myTickets.some((tk) => tk.status === 'waiting_confirm');
-  const [first, ...rest] = notifications;
+  const visible = notifications.filter((n) => !dismissed.includes(n.id));
+  const [first, ...rest] = visible;
 
-  useEffect(() => {
-    if (notifications.length === 0) return;
-    const timer = setTimeout(() => {
-      // Notifications auto-dismiss after 5 seconds by being scrolled past
-    }, 5000);
-    return () => clearTimeout(timer);
-  }, [notifications.length]);
+  const dismiss = (ids: string[]) => {
+    const next = [...dismissed, ...ids].slice(-200);
+    setDismissed(next);
+    try {
+      localStorage.setItem(DISMISSED_KEY, JSON.stringify(next));
+    } catch {
+      /* storage unavailable: dismissal lasts until reload */
+    }
+  };
 
   if (!first) return null;
 
   return (
     <div className={`fixed left-1/2 z-[5] w-[calc(100%-2rem)] max-w-sm -translate-x-1/2 px-2 ${confirmVisible ? 'top-[76px]' : 'bottom-4'}`}>
-      <div className="animate-slide-up rounded-2xl border border-accent-200 bg-white p-3 shadow-lg">
+      <div
+        role="status"
+        onClick={() => dismiss([first.id])}
+        className="animate-slide-up cursor-pointer rounded-2xl border border-accent-200 bg-white p-3 shadow-lg"
+      >
         <div className="flex items-start gap-2.5">
           <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-accent-500 text-white">
             <MessageCircle size={18} fill="white" />
@@ -31,8 +52,18 @@ export function LineNotificationToast() {
               <span className="text-xs font-bold text-accent-600">
                 {t('lineBot')}
               </span>
-              <span className="text-[10px] text-neutral-400">
-                {formatTimeAgo(first.timestamp, lang)}
+              <span className="flex items-center gap-1.5">
+                <span className="text-[10px] text-neutral-400">
+                  {formatTimeAgo(first.timestamp, lang)}
+                </span>
+                <button
+                  type="button"
+                  aria-label={t('close')}
+                  onClick={(e) => { e.stopPropagation(); dismiss([first.id]); }}
+                  className="flex h-6 w-6 items-center justify-center rounded-full text-neutral-400 hover:bg-neutral-100 hover:text-neutral-700"
+                >
+                  <X size={14} />
+                </button>
               </span>
             </div>
             <p className={`mt-0.5 text-sm leading-snug text-neutral-700 ${lang === 'th' ? 'font-thai' : ''}`}>
