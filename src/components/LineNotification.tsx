@@ -37,7 +37,7 @@ export function LineNotificationToast() {
   if (!first) return null;
 
   return (
-    <div className={`fixed left-1/2 z-[5] w-[calc(100%-2rem)] max-w-sm -translate-x-1/2 px-2 ${confirmVisible ? 'top-[76px]' : 'bottom-4'}`}>
+    <div className={`fixed left-1/2 z-[5] w-[calc(100%-2rem)] max-w-sm -translate-x-1/2 px-2 ${confirmVisible ? 'top-[116px] sm:top-[76px]' : 'bottom-4'}`}>
       <div
         role="status"
         onClick={() => dismiss([first.id])}

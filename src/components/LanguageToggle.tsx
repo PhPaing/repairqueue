@@ -9,7 +9,7 @@ export function LanguageToggle() {
   return (
     <button
       onClick={toggle}
-      className="flex items-center gap-1.5 rounded-full border border-neutral-200 bg-white px-3 py-1.5 text-sm font-semibold text-neutral-700 transition-colors hover:border-primary-400 hover:bg-primary-50 active:scale-95"
+      className="flex shrink-0 items-center gap-1.5 whitespace-nowrap rounded-full border border-neutral-200 bg-white px-3 py-1.5 text-sm font-semibold text-neutral-700 transition-colors hover:border-primary-400 hover:bg-primary-50 active:scale-95"
       aria-label="Toggle language"
     >
       <Languages size={16} className="text-neutral-500" />
